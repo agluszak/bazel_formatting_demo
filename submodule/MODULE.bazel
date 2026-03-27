@@ -1,0 +1,16 @@
+module(
+    name = "submodule",
+    version = "1",
+)
+
+# Needed to force using newer version of rules_go, because otherwise we get
+# ERROR: /home/andrzej.gluszak/.cache/bazel/_bazel_agluszak/5c44085cf2108347bb711c547fb4ae9f/external/rules_go+/go/private/rules/cgo.bzl:191:22: The CcInfo symbol has been removed, add the following to your BUILD/bzl file:
+#
+# load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+# ERROR: /home/andrzej.gluszak/.cache/bazel/_bazel_agluszak/5c44085cf2108347bb711c547fb4ae9f/external/rules_multirun+/internal/BUILD:4:10: While resolving toolchains for target @@rules_multirun+//internal:multirun (85cec15): invalid registered toolchain '@go_toolchains//:all': while parsing '@go_toolchains//:all': error loading package '@@rules_go++go_sdk+go_toolchains//': at /home/andrzej.gluszak/.cache/bazel/_bazel_agluszak/5c44085cf2108347bb711c547fb4ae9f/external/rules_go+/go/private/go_toolchain.bzl:20:6: at /home/andrzej.gluszak/.cache/bazel/_bazel_agluszak/5c44085cf2108347bb711c547fb4ae9f/external/rules_go+/go/private/actions/archive.bzl:34:5: compilation of module 'go/private/rules/cgo.bzl' failed
+#
+# This is a known incompatibility with bazel 9.0.1...
+# rules_lint 2.4.0 probably fixes that, but it hasn't been published to BCR yet
+bazel_dep(name = "rules_go", version = "0.60.0")
+bazel_dep(name = "aspect_rules_lint", version = "2.3.0")
+bazel_dep(name = "buildifier_prebuilt", version = "8.5.1")

@@ -1,0 +1,1 @@
+Run `bazel run :format` in the root of the repo. It will format both unformatted.bzl and submodule/unformatted.bzl.
